@@ -1,0 +1,23 @@
+Phase 1 — Setup (Day 1)
+Get your environment ready. Install Python dependencies: langchain, langchain-groq, chromadb, streamlit, pypdf, python-dotenv. Create a free Groq account at console.groq.com and get your API key. Set up a GitHub repo from day one — commit every single day, even small changes. This builds your contribution graph which recruiters actually look at.
+
+Phase 2 — Core RAG Pipeline (Days 2–3)
+This is the heart of the project. Build it as a plain Python file first, no UI yet.
+Load a PDF using LangChain's PyPDFLoader. Split it into chunks using RecursiveCharacterTextSplitter — use chunk size 1000, overlap 200, and understand why overlap matters (context doesn't get cut off). Generate embeddings using HuggingFaceEmbeddings with the all-MiniLM-L6-v2 model — it's free and runs locally. Store them in Chroma. Write a retrieval function that takes a question, fetches the top 4 relevant chunks, and passes them to Groq's llama3-70b-8192 model to generate an answer. Test this in terminal before touching any UI.
+
+Phase 3 — Make it Actually Good (Days 4–5)
+This is what separates your project from every basic tutorial clone.
+Add source citations — when the app answers, it should show which page and which chunk the answer came from. LangChain's RetrievalQAWithSourcesChain handles this. Add conversation memory using ConversationBufferMemory so follow-up questions like "tell me more" actually work. Add MMR retrieval instead of basic similarity search — it reduces redundant chunks and improves answer quality. One line change in LangChain but shows you understand retrieval quality. Handle edge cases — what if the answer isn't in the document? Prompt engineer your system prompt to say "I don't know" instead of hallucinating. This shows maturity.
+
+Phase 4 — Streamlit UI (Day 6)
+Build a clean, simple interface. File uploader at the top for the PDF. Chat interface below using st.chat_message and st.chat_input. Show a spinner while the answer loads. Display source citations below each answer as small expandable sections. Keep the UI minimal — don't waste time making it pretty, make it functional. A clean working app beats a beautiful broken one every time.
+
+Phase 5 — Deploy & Document (Day 7)
+Deploy on Render exactly like you did with CodeHelp — you already know this. Write a strong GitHub README that includes: what the project does, the tech stack, architecture diagram (even a simple text one), how to run it locally, and crucially — what problems you solved and how. For example: "Improved retrieval accuracy by switching from similarity search to MMR" or "Handled hallucination by adding explicit not-found prompting." These sentences are what you say in interviews.
+
+Phase 6 — Polish for Resume (Day 8)
+Record a 60-second demo video of the app working — upload it to YouTube as unlisted and link it in your README and resume. This is a massive differentiator, almost nobody does it. Write 3 bullet points for your resume describing this project — focus on what you built, what tech you used, and what problem it solves. Something like: "Built a RAG-powered document Q&A chatbot using LangChain, Groq, and ChromaDB that allows users to chat with any PDF with source-cited responses."
+
+What you'll be able to say in any interview after this:
+You can explain what RAG is, why basic RAG fails, how you improved it, what chunking strategy you used and why, how you handled conversation context, and how you deployed it. That's a complete story. Most candidates can't tell a complete story about even one project.
+Go build it — come back when you're stuck or done! 🚀

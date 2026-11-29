@@ -1,0 +1,41 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# dependencies & builds
+node_modules/
+.next/
+out/
+build/
+dist/
+venv/
+.venv/
+.audit-venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.tsbuildinfo
+# data / local DBs / logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+# course material & binaries
+*.pdf
+*.ppt
+*.pptx
+*.zip
+a.out
+*.dSYM/
+*.o
+# Xcode
+xcuserdata/
+DerivedData/
+# tool config
+.freebuff/
